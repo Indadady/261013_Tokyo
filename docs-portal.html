@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>출발전 제출서류 [정선고등학교]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --tm: #004098; --tm-dark: #002d6b; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", sans-serif;
+      background: #f4f7fb;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+    .badge {
+      display: inline-block;
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,64,152,.08);
+      padding: 28px 24px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 1.35rem; margin: 0 0 6px; color: var(--tm-dark); }
+    .sub { color: #666; font-size: 14px; margin-bottom: 20px; }
+    label { display: block; font-weight: 500; margin-bottom: 8px; font-size: 14px; }
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ccd6e0;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+    }
+    .err { color: #c0392b; font-size: 13px; margin-top: 8px; display: none; }
+    .btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      background: var(--tm);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:hover { background: var(--tm-dark); }
+    .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; font-size: 13px; }
+    .meta div { background: #f8fafc; padding: 10px 12px; border-radius: 8px; }
+    .meta strong { display: block; color: var(--tm); font-size: 12px; }
+    .doc {
+      border: 1px solid #e8eef5;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .doc h3 { margin: 0 0 6px; font-size: 15px; color: var(--tm-dark); }
+    .doc p { margin: 0 0 10px; font-size: 13px; color: #555; }
+    .doc button {
+      background: #fff;
+      border: 1px solid var(--tm);
+      color: var(--tm);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .hidden { display: none; }
+    footer { text-align: center; font-size: 11px; color: #999; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">
+      ※ 본 화면은 <strong>제안서·평가 확인용 예시</strong>입니다.
+      현재 첨부 PDF는 <strong>사북중학교(오사카) 일본 학단 출발 전 행정실 제출 서류</strong>를
+      정선고등학교 포털 형식에 맞춰 연결한 <strong>참고 예시</strong>입니다.
+      정선고 도쿄 행사 <strong>낙찰·확정 후</strong> 현지 랜드·호텔·식당 자료를 받는 즉시
+      본 포털 PDF 4종을 <strong>실시간 갱신</strong>합니다.
+    </div>
+
+    <div id="loginView" class="card">
+      <h1>출발전 제출서류 [정선고등학교]</h1>
+      <p class="sub">일본 도쿄 테마학습여행(수학여행) · 2026.10.13~10.16</p>
+      <p class="sub">보안 문서함 접속 — 출발일 6자리 비밀번호 입력</p>
+      <label for="pw">접속 비밀번호</label>
+      <input type="password" id="pw" inputmode="numeric" maxlength="6" placeholder="261013" autocomplete="off" />
+      <p class="err" id="err">비밀번호가 일치하지 않습니다.</p>
+      <button class="btn" type="button" id="loginBtn">인증 및 문서 열람</button>
+      <footer style="margin-top:20px">TOURMAKER Secure System</footer>
+    </div>
+
+    <div id="docsView" class="hidden">
+      <div class="card">
+        <h1>정선고등학교 · 출발 전 제출서류</h1>
+        <p class="sub">일본 도쿄 3박4일 (110명) · 비밀번호 인증 완료</p>
+        <div class="meta">
+          <div><strong>제출 카테고리</strong>4 건</div>
+          <div><strong>보안 상태</strong>위변조 검증 체계</div>
+          <div><strong>최종 업데이트</strong>사북중 예시 연결 (제안용)</div>
+          <div><strong>담당</strong>투어메이커 행정팀</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1rem;margin:0 0 14px;color:var(--tm-dark)">사전 제출 구비서류 목록</h2>
+        <div class="doc">
+          <h3>01. 숙박 관련 서류 일체</h3>
+          <p>숙박시설 안전·인허가 등 — <em>예시: 사북중 오사카 행사 자료</em> · 도쿄 확정 후 교체</p>
+          <button type="button" onclick="openDoc('01-accommodation.pdf')">열람/다운로드</button>
+        </div>
+        <div class="doc">
+          <h3>02. 차량 관련 서류 일체</h3>
+          <p>전세버스 배차·보험·기사 자격 — <em>예시: 사북중 오사카 행사 자료</em> · 확정 후 교체</p>
+          <button type="button" onclick="openDoc('02-vehicle.pdf')">열람/다운로드</button>
+        </div>
+        <div class="doc">
+          <h3>03. 식사 관련 서류 일체</h3>
+          <p>식단·영업신고·배상책임보험 — <em>예시: 사북중 오사카 행사 자료</em> · 확정 후 교체</p>
+          <button type="button" onclick="openDoc('03-meals.pdf')">열람/다운로드</button>
+        </div>
+        <div class="doc">
+          <h3>04. 기타 (안전 및 보험 서류 일체)</h3>
+          <p>여행자보험·안전 서류 — <em>예시: 사북중 오사카 행사 자료</em> · 정선고 확정 후 교체</p>
+          <button type="button" onclick="openDoc('04-insurance-safety.pdf')">열람/다운로드</button>
+        </div>
+      </div>
+      <footer>System Powered by TOURMAKER · 정선고 261013</footer>
+    </div>
+  </div>
+  <script>
+    const CONFIG = {
+      school: "정선고등학교",
+      program: "일본 도쿄 테마학습여행",
+      password: "261013",
+      filesBase: "files/demo-sabuk/"
+    };
+    function openDoc(name) {
+      window.open(CONFIG.filesBase + name, "_blank", "noopener");
+    }
+    document.getElementById("loginBtn").addEventListener("click", function () {
+      const v = document.getElementById("pw").value.trim();
+      if (v === CONFIG.password) {
+        document.getElementById("err").style.display = "none";
+        document.getElementById("loginView").classList.add("hidden");
+        document.getElementById("docsView").classList.remove("hidden");
+      } else {
+        document.getElementById("err").style.display = "block";
+      }
+    });
+    document.getElementById("pw").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") document.getElementById("loginBtn").click();
+    });
+  </script>
+</body>
+</html>
