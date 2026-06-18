@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>レストラン予約確認書 (TRAVELFACTORY) - 舎北中学校</title>
+    <style>
+        /* 기본 웹 폰트 및 리셋 */
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        * { box-sizing: border-box; font-family: 'Pretendard', 'Noto Sans JP', sans-serif; word-break: keep-all; }
+        body { background-color: #525659; margin: 0; padding: 30px 20px; color: #222; }
+        
+        /* 인쇄/PDF 다운로드 버튼 UI (웹 화면에서만 보임) */
+        .print-toolbar {
+            max-width: 210mm;
+            margin: 0 auto 20px auto;
+            background: #fff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .print-toolbar .info { font-size: 13px; color: #555; line-height: 1.4; }
+        .print-toolbar .info strong { color: #d32f2f; }
+        .btn-print {
+            background-color: #004098;
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,64,152,0.3);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-print:hover { background-color: #002b66; transform: translateY(-1px); }
+
+        /* A4 문서 컨테이너 */
+        .document-container {
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20mm;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        /* 문서 헤더 (일본 비즈니스 서식 스타일) */
+        .doc-meta { text-align: right; font-size: 13px; color: #444; margin-bottom: 25px; }
+        
+        /* 수신 및 발신 정보 */
+        .info-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 35px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .receiver-info { 
+            font-size: 16px; 
+            font-weight: 600; 
+            border-bottom: 1px solid #000;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+        
+        .sender-info { 
+            position: relative; 
+            text-align: left;
+        }
+        .sender-info strong { font-size: 16px; display: block; margin-bottom: 5px; }
+        
+        /* 실제 랜드사 직인 (배경 투명화 블렌드 적용) */
+        .stamp-img {
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            width: 75px;
+            mix-blend-mode: multiply;
+            opacity: 0.95;
+            z-index: 10;
+        }
+
+        /* 문서 제목 */
+        .doc-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 35px 0;
+            letter-spacing: 4px;
+            border-top: 2px solid #333;
+            border-bottom: 2px solid #333;
+            padding: 15px 0;
+        }
+
+        /* 본문 선언문 */
+        .statement {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* 테이블 (투어메이커 11:75:14 비율 원칙 적용) */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+        th, td {
+            border: 1px solid #777;
+            padding: 10px 8px;
+            vertical-align: middle;
+        }
+        th {
+            background-color: #f5f5f5;
+            color: #111;
+            font-size: 14px;
+            text-align: center;
+            font-weight: bold;
+        }
+        td { font-size: 13px; }
+        
+        /* 비율 강제 할당 */
+        .col-day { width: 11%; text-align: center; font-weight: bold; background-color: #fafafa; }
+        .col-detail { width: 75%; }
+        .col-status { width: 14%; text-align: center; font-weight: bold; color: #004098; }
+
+        .restaurant-title { font-weight: bold; font-size: 14px; color: #111; margin-bottom: 4px; }
+        .restaurant-info { margin: 2px 0; color: #444; font-size: 12px; }
+
+        .note {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        /* =========================================
+           A4 고품질 인쇄 및 PDF 저장용 CSS (핵심)
+           ========================================= */
+        @page {
+            size: A4 portrait; /* A4 세로 방향 강제 */
+            margin: 10mm; /* 프린터 기본 여백 최소화 */
+        }
+        
+        @media print {
+            /* 브라우저 배경 및 불필요한 패딩 제거 */
+            body { 
+                background: #fff; 
+                padding: 0; 
+                margin: 0; 
+                -webkit-print-color-adjust: exact !important; /* 배경색/직인 강제 인쇄 */
+                print-color-adjust: exact !important; 
+            }
+            
+            /* 인쇄/다운로드 버튼 툴바 숨김 */
+            .print-toolbar { 
+                display: none !important; 
+            }
+            
+            /* 문서 컨테이너 A4 규격에 맞춤 */
+            .document-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 10mm; /* A4 내부 여백 */
+                width: 100%;
+                max-width: none;
+                min-height: auto;
+            }
+
+            /* 직인, 표 배경색 등 컬러 요소 완벽 렌더링 보장 */
+            th { background-color: #f5f5f5 !important; }
+            .col-day { background-color: #fafafa !important; }
+            .stamp-img { opacity: 1 !important; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 인쇄 및 PDF 다운로드 툴바 (웹에서만 노출됨) -->
+<div class="print-toolbar">
+    <div class="info">
+        <strong>[PDF 변환 안내]</strong><br>
+        우측 버튼 클릭 후, 대상(프린터)을 <b>'PDF로 저장'</b>으로 선택하시면 고화질 원본 파일이 생성됩니다.
+    </div>
+    <button class="btn-print" onclick="window.print()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        PDF 저장 및 인쇄
+    </button>
+</div>
+
+<!-- 실제 A4 규격 문서 시작 -->
+<div class="document-container">
+    
+    <!-- 발급 일자 및 문서 번호 -->
+    <div class="doc-meta">
+        発行日： 2026年 05月 11日<br>
+        文書番号： TF-RES-20260511
+    </div>
+
+    <!-- 수발신처 -->
+    <div class="info-section">
+        <!-- 수신처 (투어메이커) -->
+        <div>
+            <div class="receiver-info">
+                TOURMAKER 御中
+            </div>
+            <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                (件名：2026 舎北中学校 海外テーマ学習旅行の件)
+            </div>
+        </div>
+
+        <!-- 발신처 (일본 현지 랜드사) -->
+        <div class="sender-info">
+            <strong>トラベルファクトリー<br>(TRAVELFACTORY Co., Ltd)</strong>
+            〒544-0011<br>
+            大阪府大阪市生野区庄司2-20-14<br>
+            TEL：+81-6-6556-8746<br>
+            FAX：+81-6-6577-8845<br>
+            担当：シロ (Shiro)
+            <!-- 직인 이미지 -->
+            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjicFLRSS43g4VwUFmmxBD8U84TZ1M_RTH_OrApl52aXrMuNVlwujrqHyVWgUFFZqOZ0m351kHu68JEtqoA2FIeoHMehvY-edCnKy7z1NnuzG5Vf1HBwwWaRFcG2EG8L2jBv-4_4nd_C_QQZoztfYI-UNCn5J03kEGPf9iJQSDOUe_WIOi74kFfryftgqU" alt="Travel Factory Stamp" class="stamp-img">
+        </div>
+    </div>
+
+    <!-- 타이틀 -->
+    <div class="doc-title">
+        レストラン予約確定書<br>
+        <span style="font-size: 14px; font-weight: normal; letter-spacing: 2px;">(RESERVATION CONFIRMATION)</span>
+    </div>
+
+    <!-- 선언문 -->
+    <div class="statement">
+        拝啓<br><br>
+        貴社におかれましては益々ご清栄のこととお慶び申し上げます。<br>
+        2026年度 舎北中学校（Sabuk Middle School）海外テーマ学習旅行の安全かつ円滑な進行のため、ご依頼いただきました下記レストランの手配及び予約金のお支払いが完了し、現時点で全日程の予約が<strong>確定（Confirmed）</strong>いたしましたことをご報告申し上げます。
+    </div>
+
+    <!-- 테이블 (11:75:14 비율 준수) -->
+    <table>
+        <thead>
+            <tr>
+                <th class="col-day">日程</th>
+                <th class="col-detail">レストラン名及び詳細情報</th>
+                <th class="col-status">予約状況</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="col-day">1日目<br>(夕食)</td>
+                <td class="col-detail">
+                    <div class="restaurant-title">■ ほたる 心斎橋店 (Hotaru Shinsaibashi)</div>
+                    <div class="restaurant-info">- メニュー: しゃぶしゃぶ (Shabu-shabu)</div>
+                    <div class="restaurant-info">- 住所: 大阪府大阪市中央区東心斎橋2-1-4 TBビル1階</div>
+                </td>
+                <td class="col-status">予約確定<br>(Confirmed)</td>
+            </tr>
+            <tr>
+                <td class="col-day">2日目<br>(昼食)</td>
+                <td class="col-detail">
+                    <div class="restaurant-title">■ 京都一品 (Kyoto Ippin)</div>
+                    <div class="restaurant-info">- メニュー: 湯豆腐定食 (Yudofu Set)</div>
+                    <div class="restaurant-info">- 住所: 京都府京都市左京区岡崎西天王町80-1 1階</div>
+                </td>
+                <td class="col-status">予約確定<br>(Confirmed)</td>
+            </tr>
+            <tr>
+                <td class="col-day">2日目<br>(夕食)</td>
+                <td class="col-detail">
+                    <div class="restaurant-title">■ 焼肉TARU (Yakiniku Taru)</div>
+                    <div class="restaurant-info">- メニュー: 焼肉定食 (Yakiniku Set)</div>
+                    <div class="restaurant-info">- 住所: 大阪府大阪市浪速区日本橋3-6-26 リップル難波ビル</div>
+                </td>
+                <td class="col-status">予約確定<br>(Confirmed)</td>
+            </tr>
+            <tr>
+                <td class="col-day">3日目<br>(昼食)</td>
+                <td class="col-detail">
+                    <div class="restaurant-title">■ ユニバーサル・スタジオ・ジャパン 自由食 (USJ Free Meal)</div>
+                    <div class="restaurant-info">- メニュー: パーク内各店舗での自由食 (Free dining inside the park)</div>
+                    <div class="restaurant-info">- 備考: 食事クーポンを事前に支給予定</div>
+                </td>
+                <td class="col-status">予約確定<br>(Confirmed)</td>
+            </tr>
+            <tr>
+                <td class="col-day">3日目<br>(夕食)</td>
+                <td class="col-detail">
+                    <div class="restaurant-title">■ 情 (Jeong)</div>
+                    <div class="restaurant-info">- メニュー: 韓国料理 (Korean Cuisine)</div>
+                    <div class="restaurant-info">- 住所: 大阪府大阪市中央区東心斎橋2-3-29 リプロロログ88 1階</div>
+                </td>
+                <td class="col-status">予約確定<br>(Confirmed)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note">
+        ※ 上記の予約は手配済みですが、当日の現地の食材の仕入れ状況や、レストラン側の予期せぬ事情により、メニュー内容が一部変更となる場合がございます。あらかじめご了承ください。<br>
+        ※ 弊社の現地ネットワークを通じて、食材の衛生管理及びアレルギー対応（事前申告時）を徹底して行っております。<br>
+        ※ 本件に関するお問い合わせは、担当のシロまでご連絡ください。
+    </div>
+
+</div>
+
+</body>
+</html>

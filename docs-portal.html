@@ -80,7 +80,16 @@
       font-size: 13px;
       cursor: pointer;
       font-family: inherit;
+      margin-right: 8px;
+      margin-bottom: 8px;
     }
+    .doc .includes {
+      margin: 0 0 10px;
+      padding-left: 16px;
+      font-size: 12px;
+      color: #666;
+    }
+    .doc .includes li { margin-bottom: 4px; }
     .hidden { display: none; }
     footer { text-align: center; font-size: 11px; color: #999; margin-top: 24px; }
   </style>
@@ -122,23 +131,43 @@
         <h2 style="font-size:1rem;margin:0 0 14px;color:var(--tm-dark)">사전 제출 구비서류 목록</h2>
         <div class="doc">
           <h3>01. 숙박 관련 서류 일체</h3>
-          <p>숙박시설 안전·인허가 등 — <em>예시: 사북중 오사카 행사 자료</em> · 도쿄 확정 후 교체</p>
-          <button type="button" onclick="openDoc('01-accommodation.pdf')">열람/다운로드</button>
+          <p>호텔 Welina(中之島) 인허가·안전 서류 — <em>사북중 오사카 예시</em></p>
+          <ul class="includes">
+            <li>Welina中之島.pdf (호텔 현지 증빙)</li>
+            <li>호텔 조식 안내 (HTML 보조자료)</li>
+          </ul>
+          <button type="button" onclick="openDoc('01-accommodation.pdf')">PDF 열람/다운로드</button>
+          <button type="button" onclick="openHtml('hotel-breakfast.html')">조식 안내 열람</button>
         </div>
         <div class="doc">
           <h3>02. 차량 관련 서류 일체</h3>
-          <p>전세버스 배차·보험·기사 자격 — <em>예시: 사북중 오사카 행사 자료</em> · 확정 후 교체</p>
-          <button type="button" onclick="openDoc('02-vehicle.pdf')">열람/다운로드</button>
+          <p>국내·일본 전세버스 배차·허가·보험·기사 자격 — <em>사북중 오사카 예시</em></p>
+          <ul class="includes">
+            <li>국내 차량서류 통합본 (태백산고속관광 등)</li>
+            <li>젯트버스.pdf (일본 현지 버스회사 증빙)</li>
+          </ul>
+          <button type="button" onclick="openDoc('02-vehicle.pdf')">PDF 열람/다운로드</button>
         </div>
         <div class="doc">
           <h3>03. 식사 관련 서류 일체</h3>
-          <p>식단·영업신고·배상책임보험 — <em>예시: 사북중 오사카 행사 자료</em> · 확정 후 교체</p>
-          <button type="button" onclick="openDoc('03-meals.pdf')">열람/다운로드</button>
+          <p>전 일정 식단·영업허가·배상책임보험 — <em>사북중 오사카 예시</em></p>
+          <ul class="includes">
+            <li>식당자료.pdf · 호타루·교토일품·TARU·情 등</li>
+            <li>영업허가·배상보험 증권 (ほたる·TARU·情·信和)</li>
+            <li>식당 예약확인서 (HTML 보조자료)</li>
+          </ul>
+          <button type="button" onclick="openDoc('03-meals.pdf')">PDF 열람/다운로드</button>
+          <button type="button" onclick="openHtml('restaurant-reservation.html')">예약확인서 열람</button>
         </div>
         <div class="doc">
           <h3>04. 기타 (안전 및 보험 서류 일체)</h3>
-          <p>여행자보험·안전 서류 — <em>예시: 사북중 오사카 행사 자료</em> · 정선고 확정 후 교체</p>
-          <button type="button" onclick="openDoc('04-insurance-safety.pdf')">열람/다운로드</button>
+          <p>여행자보험·인솔자·현지 랜드 증빙 — <em>사북중 오사카 예시</em></p>
+          <ul class="includes">
+            <li>보험 - 58 PAX.pdf (단체 여행자보험)</li>
+            <li>인솔·가이드 신원·성범죄 조회 동의·TC·안전교육</li>
+            <li>산아리관광 랜드사 법인·허가 증빙</li>
+          </ul>
+          <button type="button" onclick="openDoc('04-insurance-safety.pdf')">PDF 열람/다운로드</button>
         </div>
       </div>
       <footer>System Powered by TOURMAKER · 정선고 261013</footer>
@@ -149,10 +178,14 @@
       school: "정선고등학교",
       program: "일본 도쿄 테마학습여행",
       password: "261013",
-      filesBase: "files/demo-sabuk/"
+      filesBase: "files/demo-sabuk/",
+      htmlBase: "files/demo-sabuk/html/"
     };
     function openDoc(name) {
       window.open(CONFIG.filesBase + name, "_blank", "noopener");
+    }
+    function openHtml(name) {
+      window.open(CONFIG.htmlBase + name, "_blank", "noopener");
     }
     document.getElementById("loginBtn").addEventListener("click", function () {
       const v = document.getElementById("pw").value.trim();
